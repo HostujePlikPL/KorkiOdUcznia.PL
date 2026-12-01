@@ -5,8 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="theme-color" content="#2563EB">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="google-adsense-account" content="ca-pub-3189491990668774">
 
         <title inertia>{{ config('app.name', 'KorkiOdUcznia.pl') }}</title>
+
+        <!-- Google AdSense -->
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3189491990668774"
+             crossorigin="anonymous"></script>
 
         <!-- Natychmiastowe zastosowanie motywu, skali strony i języka przed renderem Reacta (bez migotania) -->
         <script>
