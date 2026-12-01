@@ -384,36 +384,45 @@ export default function Account({
                     </Card>
 
                     {/* Baner + Avatar + Personalizacja */}
-                    <Card id="profil" padding="none" className="overflow-hidden">
+                    <Card id="profil" padding="none" className="overflow-hidden border-slate-200/90 dark:border-slate-800">
                         {/* Okładka / Baner */}
                         <div
-                            className="relative h-36 sm:h-44 bg-slate-100 flex items-end justify-end p-4"
+                            className="relative h-40 sm:h-48 flex items-end justify-end p-4 overflow-hidden"
                             style={{
-                                backgroundColor: account.cover_url ? undefined : `${profileForm.data.accent_color}18`,
-                                backgroundImage: account.cover_url ? `url(${account.cover_url})` : undefined,
+                                background: account.cover_url
+                                    ? undefined
+                                    : `linear-gradient(135deg, ${profileForm.data.accent_color} 0%, #0F172A 100%)`,
+                                backgroundImage: account.cover_url
+                                    ? `linear-gradient(to top, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.12) 60%, transparent 100%), url(${account.cover_url})`
+                                    : undefined,
                                 backgroundSize: 'cover',
                                 backgroundPosition: 'center',
                             }}
                         >
-                            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200 text-xs font-semibold text-[#0F172A] shadow-xs hover:bg-white cursor-pointer transition-colors">
-                                <ImagePlus className="h-3.5 w-3.5 text-[#2563EB]" />
+                            <label className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950/70 hover:bg-slate-950/85 backdrop-blur-md border border-white/20 text-xs font-semibold text-white shadow-sm cursor-pointer transition-colors">
+                                <ImagePlus className="h-3.5 w-3.5 text-sky-300" />
                                 Zmień zdjęcie w tle
                                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleCoverChange} className="hidden" />
                             </label>
                         </div>
 
                         <div className="p-5 sm:p-6">
-                            <div className="flex flex-wrap items-end justify-between gap-4 -mt-12 mb-6">
-                                <div className="flex items-end gap-4">
-                                    <Avatar name={account.name} src={account.avatar_url} size="xl" className="ring-4 ring-white rounded-full" />
-                                    <div className="pb-1">
-                                        <p className="text-base font-bold text-[#0F172A]">{account.name}</p>
-                                        <p className="text-xs text-[#64748B]">{account.email}</p>
+                            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80 dark:border-slate-800">
+                                <div className="flex items-center gap-4 min-w-0">
+                                    <Avatar
+                                        name={account.name}
+                                        src={account.avatar_url}
+                                        size="xl"
+                                        className="-mt-12 sm:-mt-14 shrink-0 ring-4 ring-white dark:ring-[#111827] rounded-full shadow-md"
+                                    />
+                                    <div className="min-w-0">
+                                        <p className="text-lg font-extrabold text-[#0F172A] dark:text-white truncate">{account.name}</p>
+                                        <p className="text-sm text-[#64748B] dark:text-slate-400 truncate">{account.email}</p>
                                     </div>
                                 </div>
 
-                                <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0F172A] hover:bg-slate-50 cursor-pointer transition-colors">
-                                    <Camera className="h-3.5 w-3.5 text-[#2563EB]" />
+                                <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-[#0F172A] dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                                    <Camera className="h-3.5 w-3.5 text-[#2563EB] dark:text-sky-400" />
                                     Zmień zdjęcie profilowe
                                     <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleAvatarChange} className="hidden" />
                                 </label>
@@ -474,29 +483,33 @@ export default function Account({
 
                                 {/* Kolor akcentu profilu */}
                                 <div>
-                                    <label className="block text-xs font-semibold text-[#0F172A] mb-2 flex items-center gap-1.5">
-                                        <Palette className="h-3.5 w-3.5 text-[#64748B]" /> Kolor przewodni Twojego profilu
+                                    <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-100 mb-2 flex items-center gap-1.5">
+                                        <Palette className="h-3.5 w-3.5 text-[#64748B] dark:text-slate-400" /> Kolor przewodni Twojego profilu
                                     </label>
-                                    <div className="flex flex-wrap items-center gap-2.5">
-                                        {accentPalette.map((color) => (
-                                            <button
-                                                key={color}
-                                                type="button"
-                                                onClick={() => profileForm.setData('accent_color', color)}
-                                                className={`h-8 w-8 rounded-full border-2 transition-transform ${
-                                                    profileForm.data.accent_color === color
-                                                        ? 'border-[#0F172A] scale-110 shadow-sm'
-                                                        : 'border-white shadow-xs'
-                                                }`}
-                                                style={{ backgroundColor: color }}
-                                            />
-                                        ))}
+                                    <div className="flex flex-wrap items-center gap-3">
+                                        {accentPalette.map((color) => {
+                                            const active = profileForm.data.accent_color === color;
+                                            return (
+                                                <button
+                                                    key={color}
+                                                    type="button"
+                                                    onClick={() => profileForm.setData('accent_color', color)}
+                                                    aria-label={`Wybierz kolor ${color}`}
+                                                    className={`h-8 w-8 rounded-full border-2 transition-transform ${
+                                                        active
+                                                            ? 'border-white dark:border-slate-900 ring-2 ring-[#0F172A] dark:ring-white scale-110 shadow-md'
+                                                            : 'border-white/90 dark:border-slate-800 shadow-xs hover:scale-105'
+                                                    }`}
+                                                    style={{ backgroundColor: color }}
+                                                />
+                                            );
+                                        })}
                                     </div>
                                 </div>
 
                                 {/* Social media i linki */}
-                                <div className="pt-3 border-t border-slate-100 space-y-3">
-                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                                <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+                                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
                                         Media społecznościowe i kontakt
                                     </h4>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

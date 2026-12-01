@@ -68,18 +68,25 @@ export default function MarketplaceIndex({
         <PublicLayout>
             <Head title="Znajdź korepetytora" />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div className="bg-white dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Marketplace korepetytorów</h1>
-                        <p className="text-sm text-[#64748B] mt-1">
-                            Znaleziono <strong className="text-[#0F172A]">{tutors.total}</strong> dopasowanych korepetytorów.
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-sky-400">
+                            Katalog sprawdzonych korepetytorów
+                        </span>
+                        <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white tracking-tight mt-1">
+                            Marketplace korepetytorów
+                        </h1>
+                        <p className="text-sm sm:text-base text-[#64748B] dark:text-slate-400 mt-1.5">
+                            Znaleziono <strong className="text-[#0F172A] dark:text-white">{tutors.total}</strong> dopasowanych korepetytorów gotowych na lekcję 1-na-1.
                         </p>
                     </div>
                 </div>
+            </div>
 
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Zaawansowane filtry */}
-                <Card className="mb-8">
+                <Card className="mb-8 border-slate-200/90 dark:border-slate-800 shadow-sm">
                     <form onSubmit={applyFilters} className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             <Input
@@ -170,8 +177,8 @@ export default function MarketplaceIndex({
                             </Select>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                            <span className="text-xs text-[#64748B] inline-flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                            <span className="text-xs text-[#64748B] dark:text-slate-400 inline-flex items-center gap-1.5">
                                 <SlidersHorizontal className="h-3.5 w-3.5" />
                                 Aktualna dostępność i sprawdzone opinie korepetytorów
                             </span>

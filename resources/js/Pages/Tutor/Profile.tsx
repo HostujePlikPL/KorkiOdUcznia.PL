@@ -1,5 +1,5 @@
-import { Head, router, useForm } from '@inertiajs/react';
-import { BookPlus, Crown, Save, Sparkles, Trash2 } from 'lucide-react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { BookPlus, Crown, ExternalLink, Save, Sparkles, Trash2 } from 'lucide-react';
 import { FormEvent } from 'react';
 import { AppLayout } from '@/Layouts/AppLayout';
 import { PayoutAccountCard, PayoutAccountProps } from '@/Components/tutor/PayoutAccountCard';
@@ -7,6 +7,7 @@ import { Badge } from '@/Components/ui/Badge';
 import { Button } from '@/Components/ui/Button';
 import { Card, CardHeader } from '@/Components/ui/Card';
 import { Input, Select, Textarea } from '@/Components/ui/Input';
+import { PageProps } from '@/types';
 
 interface TutorSubjectRow {
     id: number;
@@ -65,6 +66,7 @@ export default function TutorProfileEdit({
     priceLimits: { min: number; max: number };
     payoutAccount: PayoutAccountProps;
 }) {
+    const { auth } = usePage<PageProps>().props;
     const form = useForm({
         headline: tutorProfile.headline,
         achievements_highlight: tutorProfile.achievements_highlight ?? '',
@@ -129,6 +131,30 @@ export default function TutorProfileEdit({
     return (
         <AppLayout mode="tutor" title="Mój profil korepetytora">
             <Head title="Profil korepetytora" />
+
+            {/* Pasek podglądu publicznego profilu */}
+            <div className="mb-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="text-base font-extrabold text-[#0F172A] dark:text-white">
+                            Wizytówka korepetytora
+                        </h2>
+                        <Badge variant={tutorProfile.is_accepting_students ? 'success' : 'neutral'}>
+                            {tutorProfile.is_accepting_students ? 'Przyjmuje uczniów' : 'Wstrzymane zapisy'}
+                        </Badge>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 mt-1">
+                        Sprawdź, jak uczniowie widzą Twój opis, cennik przedmiotów, grafik i opinie w marketplace.
+                    </p>
+                </div>
+                {auth.user && (
+                    <Link href={route('tutors.show', auth.user.id)}>
+                        <Button variant="outline" size="sm" icon={<ExternalLink className="h-4 w-4" />}>
+                            Podgląd publicznego profilu
+                        </Button>
+                    </Link>
+                )}
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 space-y-6">
@@ -203,7 +229,7 @@ export default function TutorProfileEdit({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-[#0F172A] mb-2">Poziomy nauczania</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-100 mb-2">Poziomy nauczania</label>
                                 <div className="flex flex-wrap gap-2">
                                     {allLevels.map((lvl) => {
                                         const active = form.data.education_levels.includes(lvl.slug);
@@ -214,8 +240,8 @@ export default function TutorProfileEdit({
                                                 onClick={() => toggleLevel(lvl.slug)}
                                                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                                                     active
-                                                        ? 'bg-violet-50 border-[#7C3AED] text-[#7C3AED]'
-                                                        : 'bg-white border-slate-200 text-[#64748B] hover:border-slate-300'
+                                                        ? 'bg-violet-50 dark:bg-violet-950/60 border-[#7C3AED] text-[#7C3AED] dark:text-violet-300'
+                                                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
                                                 }`}
                                             >
                                                 {lvl.label}
@@ -229,7 +255,7 @@ export default function TutorProfileEdit({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-[#0F172A] mb-2">Jak prowadzę lekcje (kafelki wizualne na profilu)</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] dark:text-slate-100 mb-2">Jak prowadzę lekcje (kafelki wizualne na profilu)</label>
                                 <div className="flex flex-wrap gap-2">
                                     {allFormats.map((fmt) => {
                                         const active = form.data.lesson_formats.includes(fmt);
@@ -240,8 +266,8 @@ export default function TutorProfileEdit({
                                                 onClick={() => toggleFormat(fmt)}
                                                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                                                     active
-                                                        ? 'bg-blue-50 border-[#2563EB] text-[#2563EB]'
-                                                        : 'bg-white border-slate-200 text-[#64748B] hover:border-slate-300'
+                                                        ? 'bg-blue-50 dark:bg-blue-950/60 border-[#2563EB] text-[#2563EB] dark:text-sky-300'
+                                                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-[#64748B] dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
                                                 }`}
                                             >
                                                 {fmt}
@@ -251,7 +277,7 @@ export default function TutorProfileEdit({
                                 </div>
                             </div>
 
-                            <label className="flex items-center gap-2.5 text-xs font-medium text-[#0F172A] cursor-pointer pt-1">
+                            <label className="flex items-center gap-2.5 text-xs font-medium text-[#0F172A] dark:text-slate-200 cursor-pointer pt-1">
                                 <input
                                     type="checkbox"
                                     checked={form.data.is_accepting_students}
@@ -268,7 +294,7 @@ export default function TutorProfileEdit({
                     </Card>
 
                     {/* Promowanie profilu */}
-                    <Card className="border-amber-200 bg-amber-50/30">
+                    <Card className="border-amber-300/80 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/20">
                         <CardHeader
                             title="Promuj swój profil w Marketplace"
                             description="Wyróżnione profile wyświetlają się na samej górze wyszukiwarki oraz na stronie głównej."
@@ -297,13 +323,13 @@ export default function TutorProfileEdit({
                                             onClick={() => promoteForm.setData('plan', plan.id)}
                                             className={`p-3.5 rounded-xl border text-left transition-all ${
                                                 active
-                                                    ? 'bg-white border-amber-500 ring-2 ring-amber-400/20 shadow-xs'
-                                                    : 'bg-white/80 border-slate-200 hover:border-slate-300'
+                                                    ? 'bg-white dark:bg-slate-900 border-amber-500 ring-2 ring-amber-400/25 shadow-xs'
+                                                    : 'bg-white/85 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
                                             }`}
                                         >
-                                            <p className="text-xs font-bold text-[#0F172A]">{plan.label}</p>
-                                            <p className="text-lg font-extrabold text-amber-600 mt-1">{plan.price}</p>
-                                            <p className="text-[11px] text-[#64748B]">Odznaka + priorytet na liście</p>
+                                            <p className="text-xs font-bold text-[#0F172A] dark:text-white">{plan.label}</p>
+                                            <p className="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1">{plan.price}</p>
+                                            <p className="text-[11px] text-[#64748B] dark:text-slate-400">Odznaka + priorytet na liście</p>
                                         </button>
                                     );
                                 })}
@@ -374,22 +400,22 @@ export default function TutorProfileEdit({
                     <Card>
                         <CardHeader title={`Twoje przedmioty (${tutorProfile.subjects.length})`} />
                         {tutorProfile.subjects.length === 0 ? (
-                            <p className="text-xs text-[#64748B]">Dodaj przynajmniej jeden przedmiot, aby pojawiać się w wyszukiwarce.</p>
+                            <p className="text-xs text-[#64748B] dark:text-slate-400">Dodaj przynajmniej jeden przedmiot, aby pojawiać się w wyszukiwarce.</p>
                         ) : (
                             <div className="space-y-2.5">
                                 {tutorProfile.subjects.map((ts) => (
-                                    <div key={ts.id} className="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                                    <div key={ts.id} className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/60 dark:bg-slate-800/40 flex items-center justify-between gap-2">
                                         <div>
-                                            <p className="text-xs font-bold text-[#0F172A]">{ts.subject_name}</p>
-                                            <div className="flex items-center gap-1.5 mt-0.5">
+                                            <p className="text-sm font-bold text-[#0F172A] dark:text-white">{ts.subject_name}</p>
+                                            <div className="flex items-center gap-1.5 mt-1">
                                                 <Badge variant="neutral">{allLevels.find((l) => l.slug === ts.level)?.label ?? ts.level}</Badge>
-                                                <span className="text-xs font-semibold text-[#2563EB]">{ts.price_per_hour.toFixed(0)} zł/h</span>
+                                                <span className="text-xs font-bold text-[#2563EB] dark:text-sky-400">{ts.price_per_hour.toFixed(0)} zł/h</span>
                                             </div>
                                         </div>
                                         <button
                                             type="button"
                                             onClick={() => router.delete(route('tutor.subjects.remove', ts.id), { preserveScroll: true })}
-                                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                                             title="Usuń przedmiot"
                                         >
                                             <Trash2 className="h-4 w-4" />

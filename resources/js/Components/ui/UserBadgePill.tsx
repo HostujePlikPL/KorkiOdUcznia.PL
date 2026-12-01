@@ -74,17 +74,16 @@ export function UserBadgeShowcaseCard({ badge }: { badge: UserBadgeItem }) {
 
     return (
         <div
-            className="p-3.5 rounded-2xl border bg-white flex items-start gap-3 transition-all hover:shadow-sm"
+            className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 flex items-start gap-3.5 transition-all hover:shadow-md border-l-4"
             style={{
-                borderColor: `${badge.color}35`,
-                background: `linear-gradient(135deg, ${badge.color}0B 0%, #FFFFFF 65%)`,
+                borderLeftColor: badge.color,
             }}
         >
             <div
-                className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0 border"
+                className="h-11 w-11 rounded-xl flex items-center justify-center shrink-0 border"
                 style={{
-                    backgroundColor: `${badge.color}18`,
-                    borderColor: `${badge.color}30`,
+                    backgroundColor: `${badge.color}1F`,
+                    borderColor: `${badge.color}40`,
                     color: badge.color,
                 }}
             >
@@ -92,20 +91,20 @@ export function UserBadgeShowcaseCard({ badge }: { badge: UserBadgeItem }) {
             </div>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-extrabold text-[#0F172A] truncate">{badge.name}</p>
+                    <p className="text-sm font-extrabold text-[#0F172A] dark:text-slate-100 truncate">{badge.name}</p>
                     <span
-                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0"
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"
                         style={{
-                            backgroundColor: `${badge.color}16`,
+                            backgroundColor: `${badge.color}22`,
                             color: badge.color,
                         }}
                     >
                         {rarityLabel[badge.rarity] ?? 'Odznaka'}
                     </span>
                 </div>
-                <p className="text-[11px] text-[#64748B] mt-0.5 leading-snug">{badge.description}</p>
+                <p className="text-xs text-[#64748B] dark:text-slate-300 mt-1 leading-relaxed">{badge.description}</p>
                 {badge.awarded_at && (
-                    <p className="text-[10px] text-slate-400 mt-1">Zdobyto: {badge.awarded_at}</p>
+                    <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">Zdobyto: {badge.awarded_at}</p>
                 )}
             </div>
         </div>
